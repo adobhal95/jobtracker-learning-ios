@@ -48,17 +48,22 @@ struct ApplicationListScreen: View {
         applications[index] = updatedApplication
         print("3. Application updated: \(applications[index])")
     }
+    private func deleteApplication(at offsets: IndexSet) {
+        applications.remove(atOffsets: offsets)
+    }
     var body: some View {
         // NavigationStack provides navigation capabilities along with a title and toolbar area.
         NavigationStack {
             // Render a row for each JobApplication in the list.
-            List(applications) { application in
-                NavigationLink(
-                    value: application.id,
-                    label: {
-                        ApplicationRowView(jobApplication: application)
-                    }
-                )
+            List {
+                ForEach(applications) { application in
+                    NavigationLink(
+                        value: application.id,
+                        label: {
+                            ApplicationRowView(jobApplication: application)
+                        }
+                    )
+                }.onDelete(perform: deleteApplication)
             }
             .navigationTitle("Applications")
             // Toolbar with a plus button that presents the AddApplicationScreen.

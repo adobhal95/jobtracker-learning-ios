@@ -12,21 +12,20 @@ struct EmptyApplicationsView: View {
     let onAdd: () -> Void
 
     var body: some View {
-        VStack {
-            ContentUnavailableView(
-                "No Applications",
-                systemImage: "briefcase",
-                description: Text("Start tracking your job applications.")
-            )
+        ContentUnavailableView {
+            Label("No Applications", systemImage: "briefcase")
+        } description: {
+            Text("Start tracking your job applications.")
+        }actions: {
             Button("Add Application") {
                 onAdd()
-            }
+            }.buttonStyle(.borderedProminent)
         }
     }
 }
 
 #Preview {
     EmptyApplicationsView {
-        
+
     }
 }

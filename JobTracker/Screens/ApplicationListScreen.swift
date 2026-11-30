@@ -126,6 +126,12 @@ struct ApplicationListScreen: View {
     }
 }
 
-#Preview {
-    ApplicationListScreen(applications: MockApplications.samples)
+#Preview("With Applications") {
+    ApplicationListScreen(
+        applications: MockApplications.samples
+    )
 }
+
+//#Preview("Empty Applications") {
+//    ApplicationListScreen(applications: [])
+//}

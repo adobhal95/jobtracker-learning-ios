@@ -65,6 +65,13 @@ struct ApplicationListScreen: View {
                     )
                 }.onDelete(perform: deleteApplication)
             }
+            .overlay {
+                if applications.isEmpty{
+                    EmptyApplicationsView {
+                        isAddApplicationPresented = true
+                    }
+                }
+            }
             .navigationTitle("Applications")
             // Toolbar with a plus button that presents the AddApplicationScreen.
             .navigationDestination(for: Int.self) { applicationID in

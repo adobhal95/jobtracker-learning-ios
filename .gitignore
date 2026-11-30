@@ -63,3 +63,5 @@ fastlane/test_output
 
 xcuserdata/
 *.xcuserstate
+
+Configuration/Development.xcconfig
